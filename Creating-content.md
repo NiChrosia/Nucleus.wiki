@@ -26,13 +26,13 @@ In order to add content, you need to override the `content` variable to provide 
 ```kt
 // ModInitializer.kt
 object ModInitializer /* ... */ {
-  override val content = ModContentCategory(this).collected()
+  override val content = ModContentCategory(this)
   /* ... */
 }
 
 // ModContentCategory.kt
 open class ModContentCategory(root: ModInitializer) : ContentCategory<ModInitializer>(root) {
-  override val item = ModItemRegistrar(root).collected()
+  override val item = ModItemRegistrar(root)
 }
 
 // ModItemRegistrar.kt
