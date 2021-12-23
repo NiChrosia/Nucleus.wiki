@@ -4,7 +4,7 @@ Creating content is done via the Registrar/Member system, allowing you to custom
 
 ```kt
 // ModInitializer.kt
-object ModInitializer : ModRoot<ModInitializer>, ModInitializer {
+object ModInitializer : ModRoot<ModInitializer>("insert mod id here"), ModInitializer {
   override val instance = this
 
   override fun onInitialize() {
@@ -26,7 +26,10 @@ In order to add content, you need to override the `content` variable to provide 
 ```kt
 // ModInitializer.kt
 object ModInitializer /* ... */ {
+  /* ... */
+
   override val content = ModContentCategory(this)
+
   /* ... */
 }
 
@@ -43,3 +46,7 @@ open class ModItemRegistrar(root: ModInitializer) : ItemRegistrar<ModInitializer
   }
 }
 ```
+
+The `memberOf` function is the core part of registering individual content entries, returning an instance of `Lazy<T>` for property delegation.
+
+The `apply` block attached to the end of the `memberOf` is used to declare additional properties for the content entry, such as lang, models, blockstates, and various other things depending on the registrar. This is also customizable by overriding `memberOf` in a custom registrar to point to a different class.
