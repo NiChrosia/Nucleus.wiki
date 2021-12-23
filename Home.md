@@ -1,1 +1,3 @@
-Welcome to the Nucleus wiki!
+## Table of contents
+
+ - [Creating content](../Creating-content)
