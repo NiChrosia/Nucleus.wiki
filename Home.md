@@ -1,3 +1,3 @@
 ## Table of contents
 
- - [Creating content](../Creating-content)
+ - [Creating content](./Creating-content)
